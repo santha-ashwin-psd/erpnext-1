@@ -58,8 +58,9 @@ def get_shipping_address(company, address=None):
 	filters = [
 		["Dynamic Link", "link_doctype", "=", "Company"],
 		["Dynamic Link", "link_name", "=", company],
-		["Address", "is_your_company_address", "=", 1],
 	]
+	if frappe.get_meta("Address").has_field("is_your_company_address"):
+		filters.append(["Address", "is_your_company_address", "=", 1])
 	fields = ["*"]
 	if address and frappe.db.get_value("Dynamic Link", {"parent": address, "link_name": company}):
 		filters.append(["Address", "name", "=", address])

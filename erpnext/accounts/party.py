@@ -728,14 +728,16 @@ def validate_due_date_with_template(posting_date, due_date, bill_date, template_
 
 @frappe.whitelist()
 def get_address_tax_category(tax_category=None, billing_address=None, shipping_address=None):
+	has_tax_category_field = frappe.get_meta("Address").has_field("tax_category")
+
 	addr_tax_category_from = frappe.get_single_value(
 		"Accounts Settings", "determine_address_tax_category_from"
 	)
 	if addr_tax_category_from == "Shipping Address":
-		if shipping_address:
+		if shipping_address and has_tax_category_field:
 			tax_category = frappe.db.get_value("Address", shipping_address, "tax_category") or tax_category
 	else:
-		if billing_address:
+		if billing_address and has_tax_category_field:
 			tax_category = frappe.db.get_value("Address", billing_address, "tax_category") or tax_category
 
 	return cstr(tax_category)
@@ -1071,11 +1073,10 @@ def get_default_contact(doctype: str, name: str) -> str | None:
 		],
 		or_filters=[
 			["is_primary_contact", "=", 1],
-			["is_billing_contact", "=", 1],
 		],
 		pluck="name",
 		limit=1,
-		order_by="is_primary_contact DESC, is_billing_contact DESC",
+		order_by="is_primary_contact DESC",
 	)
 
 	return contacts[0] if contacts else None
