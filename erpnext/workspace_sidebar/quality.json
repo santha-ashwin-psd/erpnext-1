@@ -145,9 +145,21 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "list",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "QC Pending Report",
+   "link_to": "QC Pending Report",
+   "link_type": "Report",
+   "show_arrow": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-01-12 12:59:09.607272",
+ "modified": "2026-09-22 13:13:20.408516",
  "modified_by": "Administrator",
  "module": "Quality Management",
  "name": "Quality",
